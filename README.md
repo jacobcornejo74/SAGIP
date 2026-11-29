@@ -9,10 +9,16 @@
     <img src="https://img.shields.io/badge/LOW-68BE74?style=for-the-badge&labelColor=1D2224" alt="Low" />
   </p>
   <p>
-    <img src="https://img.shields.io/badge/Java-17%2B-2A3031?style=flat-square&labelColor=1D2224" alt="Java 17+" />
-    <img src="https://img.shields.io/badge/Maven-3.8%2B-2A3031?style=flat-square&labelColor=1D2224" alt="Maven" />
-    <img src="https://img.shields.io/badge/YOLOv8-ONNX_Runtime-2A3031?style=flat-square&labelColor=1D2224" alt="YOLOv8 ONNX" />
-    <img src="https://img.shields.io/badge/React-TypeScript-2A3031?style=flat-square&labelColor=1D2224" alt="React TypeScript" />
+    <a href="#1-running-the-java-desktop-application">Desktop App (Java Swing)</a> &bull;
+    <a href="#2-running-the-web-application">Web App (React)</a> &bull;
+    <a href="#3-local-storage-and-json-archive">JSON &amp; Capture Storage</a> &bull;
+    <a href="#4-object-oriented-programming-oop-architecture">OOP Architecture</a>
+  </p>
+  <p>
+    <img src="https://img.shields.io/badge/Java-17%2B-F39137?style=for-the-badge&labelColor=1D2224" alt="Java 17+" />
+    <img src="https://img.shields.io/badge/Maven-3.8%2B-2A3031?style=for-the-badge&labelColor=1D2224" alt="Maven" />
+    <img src="https://img.shields.io/badge/YOLOv8-ONNX_Runtime-E2483F?style=for-the-badge&labelColor=1D2224" alt="YOLOv8 ONNX" />
+    <img src="https://img.shields.io/badge/React-TypeScript-68BE74?style=for-the-badge&labelColor=1D2224" alt="React TypeScript" />
   </p>
   <sub>OOP 101 Final Project &bull; Team Rocket (Team 10)<br />Batangas State University – The National Engineering University, Alangilan Campus</sub>
 </div>
@@ -84,101 +90,42 @@ Full details are in the [Project Proposal](docs/Project-Proposal.pdf).
 
 ---
 
-## Features
+## 1. Running the Java Desktop Application
 
-- **Live hazard detection** with YOLOv8, an on-screen detection counter, and a legend that explains the colors and tags.
-- **Scenario-based risk rules** with separate Earthquake, Fire, and Flood scenario classes.
-- **Overall scene risk** computed from every detection.
-- **Storage page** to browse saved scans, open one with **VIEW**, remove it with **DELETE**, or wipe the list with **CLEAR ALL**.
-- **Light and dark themes** on every page, plus an animated neighborhood main menu.
+### Prerequisites
+- Java Development Kit (JDK) 17 or higher
+- Apache Maven 3.8 or higher
+- Built-in webcam or external USB camera
 
-**Risk levels (box color)**
+### Running in VS Code
+1. Open the project root folder in VS Code.
+2. Install the **Extension Pack for Java** if not already installed.
+3. Open `SAGIP.java`.
+4. Press `F5` or click **Run**.
 
-| Level | Meaning |
-| --- | --- |
-| ![Critical](https://img.shields.io/badge/CRITICAL-E2483F?style=flat-square) | Immediate danger. Fix or remove this hazard first. |
-| ![High](https://img.shields.io/badge/HIGH-F39137?style=flat-square) | Serious hazard likely to cause injury or damage. Address as soon as possible. |
-| ![Medium](https://img.shields.io/badge/MEDIUM-F0C43C?style=flat-square) | Moderate risk. Schedule a fix and keep monitoring. |
-| ![Low](https://img.shields.io/badge/LOW-68BE74?style=flat-square) | Minor risk. Keep it in mind during routine safety checks. |
+### Running via Terminal
+- **Windows**:
+  Run `run.bat` or execute:
+  ```cmd
+  mvn clean compile exec:java
+  ```
 
-**Hazard types (label tag)**
-
-| Tag | Meaning |
-| --- | --- |
-| `[F]` | Fire hazard: objects that can start or spread a fire. |
-| `[E]` | Earthquake hazard: objects that can fall or topple during shaking. |
-
----
-
-## Technologies
-
-| Layer | Tools |
-| --- | --- |
-| Desktop app | Java 17+, Java Swing, Maven |
-| Camera and detection | JavaCV (OpenCV), Sarxos Webcam Capture, YOLOv8n through Microsoft ONNX Runtime |
-| Web app | React, TypeScript, Vite, Tailwind CSS, TensorFlow.js COCO-SSD |
-| Storage | Local JSON (`scans.json`) and PNG snapshots |
+- **macOS / Linux**:
+  Run `run.sh` or execute:
+  ```bash
+  chmod +x run.sh
+  ./run.sh
+  ```
 
 ---
 
-## OOP Principles
+## 2. Running the Web Application
 
-| Principle | Where it appears in SAGIP |
-| --- | --- |
-| **Encapsulation** | `HazardItem` keeps the label, confidence, bounding box, and per-scenario risks in private fields with accessors. `CameraDetectionEngine` hides webcam resources, capture threads, and frame buffers behind `startCameraStream()`, `stopCameraStream()`, and `toggleCamera()`. `YoloOnnxDetector` isolates ONNX tensor preparation, inference, and non-maximum suppression. `ScanStorageManager` owns all reading and writing of `scans.json` and PNG files. `SagipTheme` groups the light and dark palettes. |
-| **Abstraction** | `DisasterScenario` is an abstract class that defines `evaluateOverallRisk()`, `getAdvisoryWarning()`, `getHazardRisk()`, and `getHazardExplanation()`. The interfaces `DetectionListener` and `ScreenNavigator` decouple camera updates from the UI and define navigation between screens. |
-| **Inheritance** | `EarthquakeScenario`, `FireScenario`, and `FloodScenario` extend `DisasterScenario`. `CameraPage`, `CameraViewportPanel`, `MenuBackground`, and `ContrastPanel` extend `JPanel`. |
-| **Polymorphism** | The camera viewport works with a `DisasterScenario` reference, so each scenario's own rules run at runtime with no hardcoded scenario branches. |
+### Prerequisites
+- Node.js 18 or higher
+- npm
 
-Also used: collections (`List<HazardItem>`, `List<SavedScanRecord>`), `try-catch` exception handling around the camera, model, and file access, an `enum` for `RiskLevel`, and a unit test for `ScanStorageManager`.
-
----
-
-## Project Structure
-
-```text
-SAGIP/
-├── SAGIP.java                  Entry point (main method)
-├── GUI/                        Desktop application classes
-│   ├── CameraPage, CameraViewportPanel, MenuBackground, ContrastPanel      interface
-│   ├── CameraDetectionEngine, YoloOnnxDetector, DetectionListener          detection
-│   ├── DisasterScenario, EarthquakeScenario, FireScenario, FloodScenario   risk rules
-│   ├── HazardItem, RiskLevel                                               hazard data
-│   ├── ScanStorageManager, SavedScanRecord, SavedDetectionEntry            storage
-│   └── DisasterHazardSystemApp, ScreenNavigator, SagipTheme                app shell, theme
-├── src/                        Web app (App.tsx, hazards.ts, components/) and Java tests
-├── docs/                       Banner, proposal, UML diagram, screenshots
-├── FrontEnd/Documentary/       Team development log
-├── pom.xml  run.bat  run.sh  yolov8n.onnx
-└── package.json  index.html  vite.config.ts  .env.example
-```
-
-<details>
-<summary><b>View the UML / system diagram</b></summary>
-<br />
-<img src="docs/UML-Diagram.png" alt="SAGIP UML and system architecture diagram" width="100%" />
-</details>
-
----
-
-## How to Run
-
-```bash
-git clone https://github.com/jacobcornejo74/SAGIP.git
-cd SAGIP
-```
-
-**Desktop app**
-
-- Requirements: JDK 17+, Maven 3.8+, a webcam, and `yolov8n.onnx` in the project root. If the file is missing, the app tries to download it on first run, which needs internet.
-- VS Code: open the folder, install the *Extension Pack for Java*, open `SAGIP.java`, select the **SAGIP** configuration in Run and Debug, and press `F5`.
-- Windows: run `run.bat` or `mvn clean compile exec:java`.
-- macOS / Linux: `chmod +x run.sh && ./run.sh`.
-
-Then click **START**, click **START CAMERA**, point the camera at a space, and click **SAVE SCAN** to keep the result. Saved scans go to `sagip-storage/scans.json` and `sagip-storage/captures/scan_<id>.png`, and appear on the **STORAGE** page.
-
-**Web app** (Node.js 20+ and npm)
-
+### Commands
 ```bash
 npm install
 npm run dev

@@ -10,7 +10,7 @@ echo "=========================================================="
 # Check Java
 if ! command -v java &> /dev/null; then
     echo "Error: Java is not installed or not in your PATH."
-    echo "Please install JDK 17 or higher from https://adoptium.net/"
+    echo "Please install JDK 25 or higher from https://adoptium.net/"
     exit 1
 fi
 
